@@ -4,23 +4,21 @@ import java.util.Scanner;
 
 public class CheckPrimeByApnaCollege {
     public static boolean isPrime(int n){
-        boolean isPrime = true;
-
-
-
-        for (int i = 2; i <= n - 1; i++){
-            if (n % i == 0){
-//                isPrime = false;
-                System.out.println("break " + i);
-//                break;
-//                continue;
-                return false;
-            }
-            System.out.println("break1 " + i);
+        if (n <= 1) {
+            return false;
         }
 
-//        return isPrime;
-        return true;
+        if (n == 2){
+            return true;
+        }
+
+        for (int i = 2; i <= Math.sqrt(n); i++){
+            if (n % i == 0){
+                return false;
+            }
+        }
+
+       return true;
 
     }
 
